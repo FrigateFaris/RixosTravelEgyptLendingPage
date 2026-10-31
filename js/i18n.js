@@ -21,6 +21,8 @@ const I18N = {
   "Каир": ["Cairo", "Kahire"],
   "Луксор": ["Luxor", "Luksor"],
   "Хургада": ["Hurghada", "Hurgada"],
+  "Красное море": ["Red Sea", "Kızıldeniz"],
+  "Экскурсии с выездом из Хургады, отели на побережье и трансфер в аэропорт и другие города.": ["Tours departing from Hurghada, seaside hotels and transfers to the airport and other cities.", "Hurgada çıkışlı turlar, sahil otelleri ve havalimanına ve diğer şehirlere transfer."],
   "Таба": ["Taba", "Taba"],
   "Александрия": ["Alexandria", "İskenderiye"],
   "Петра": ["Petra", "Petra"],
@@ -360,7 +362,7 @@ const I18N = {
   "5 минут": ["5 minutes", "5 dakika içinde yanıt veririz"],
   "Подберём экскурсию, отель и трансфер под ваши даты. Без посредников и переплат.": ["We'll find a tour, hotel and transfer for your dates. No middlemen, no overpaying.", "Tarihlerinize uygun tur, otel ve transferi ayarlarız. Aracı yok, fazladan ödeme yok."],
   "или позвоните:": ["or call:", "veya arayın:"],
-  "Экскурсии, отели, авиабилеты и трансфер по всему Египту — напрямую от гида Хайсама.": ["Tours, hotels, flights and transfers all over Egypt — directly from guide Haytham.", "Mısır genelinde turlar, oteller, uçak biletleri ve transferler — doğrudan rehber Haytham'dan."],
+  "Экскурсии из Шарм-эль-Шейха и Хургады, отели, авиабилеты и трансфер по всему Египту — напрямую от гида Хайсама.": ["Tours from Sharm El Sheikh and Hurghada, hotels, flights and transfers all over Egypt — directly from guide Haytham.", "Şarm El-Şeyh ve Hurgada'dan turlar, Mısır genelinde oteller, uçak biletleri ve transferler — doğrudan rehber Haytham'dan."],
   "Навигация": ["Navigation", "Menü"],
   "Контакты": ["Contacts", "İletişim"],
   "Работаю по всему Египту": ["Working all over Egypt", "Tüm Mısır'da hizmet"],
@@ -370,7 +372,7 @@ const I18N = {
 
   // заголовок вкладки и описание
   "Rixos Travel Egypt — экскурсии по Египту с гидом Хайсамом": ["Rixos Travel Egypt — tours in Egypt with guide Haytham", "Rixos Travel Egypt — rehber Haytham ile Mısır turları"],
-  "Египет без посредников: экскурсии, трансферы, отели и авиабилеты от гида Хайсама, который живёт в Египте и работает в туризме более 20 лет.": ["Egypt without middlemen: tours, transfers, hotels and flights from Haytham, a guide who lives in Egypt and has worked in tourism for over 20 years.", "Aracısız Mısır: Mısır'da yaşayan ve 20 yılı aşkın süredir turizmde çalışan rehber Haytham'dan turlar, transferler, oteller ve uçak biletleri."]
+  "Египет без посредников: экскурсии из Шарм-эль-Шейха и Хургады, трансферы, отели и авиабилеты от гида Хайсама, который живёт в Египте и работает в туризме более 20 лет.": ["Egypt without middlemen: tours from Sharm El Sheikh and Hurghada, transfers, hotels and flights from Haytham, a guide who lives in Egypt and has worked in tourism for over 20 years.", "Aracısız Mısır: Mısır'da yaşayan ve 20 yılı aşkın süredir turizmde çalışan rehber Haytham'dan Şarm El-Şeyh ve Hurgada çıkışlı turlar, transferler, oteller ve uçak biletleri."]
 };
 
 // Сообщения в WhatsApp на языке сайта

@@ -141,7 +141,7 @@ document.getElementById("foot-cats").addEventListener("click", e => {
 
 // Бегущая строка
 const strip = list => { const one = list.map(p => `<span>${p}</span>`).join(""); return one + one; };
-document.getElementById("marquee-1").innerHTML = strip(["Шарм-эль-Шейх", "Дахаб", "Каир", "Луксор", "Петра", "Рас-Мохаммед", "Синай"]);
+document.getElementById("marquee-1").innerHTML = strip(["Шарм-эль-Шейх", "Хургада", "Дахаб", "Каир", "Луксор", "Петра", "Рас-Мохаммед", "Синай"]);
 document.getElementById("marquee-2").innerHTML = strip(["Пирамиды", "Яхты", "Сафари", "Дайвинг", "Храмы", "Бедуины", "Рифы", "Каньоны"]);
 
 // ---------- Видео ----------
