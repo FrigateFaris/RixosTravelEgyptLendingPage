@@ -199,10 +199,12 @@
       <div><div class="eyebrow">Экскурсии и активности</div><h2>Куда <em>поехать</em></h2></div>
       <a class="more js-wa" href="#">Подобрать программу <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pick-row"><span class="pick-label">Откуда едете</span><div class="tabs tabs-city" role="tablist" id="tabs-city"></div></div>
+    <div class="pick-row" id="cat-row"><span class="pick-label">Что интересно</span><div class="tabs" role="tablist" id="tabs"></div></div>
+    <p class="city-note" id="city-note" hidden></p>
     <div class="swipe-hint"><span>Листайте</span><svg><use href="#i-arrow"/></svg></div>
     <div class="tours" id="tours-grid"></div>
-    <p class="pay-note">Цены за человека, если не указано иное. Наведите на карточку, чтобы увидеть программу. Подробности — время выезда, шопинг — в мессенджере.</p>
+    <p class="pay-note">Цены указаны за одного взрослого, если не написано иное. Стоимость для детей — по запросу в WhatsApp. Не нашли нужную экскурсию? Напишите — подскажем.</p>
   </div>
 </section>
 
@@ -312,6 +314,24 @@
       <div><div class="eyebrow">Транспорт по Египту</div><h2>Трансфер</h2></div>
     </div>
     <div class="transfer2">
+      <div class="tickets-air">
+        <div class="ticket">
+          <div class="t-main">
+            <span class="t-ico"><svg><use href="#i-plane"/></svg></span>
+            <div><b>Из аэропорта в отель и обратно</b><span>легковой автомобиль</span></div>
+            <em class="t-cap">встреча</em>
+          </div>
+          <div class="t-stub"><small>трансфер</small><b>$25</b></div>
+        </div>
+        <div class="ticket">
+          <div class="t-main">
+            <span class="t-ico"><svg><use href="#i-plane"/></svg></span>
+            <div><b>Из аэропорта в отель и обратно</b><span>микроавтобус</span></div>
+            <em class="t-cap">встреча</em>
+          </div>
+          <div class="t-stub"><small>трансфер</small><b>$33</b></div>
+        </div>
+      </div>
       <div class="tickets-row">
         <div class="ticket">
           <div class="t-main">
@@ -347,24 +367,6 @@
           <div class="rb-row"><span class="rb-label">Куда</span><div class="rb-chips" data-pick="to"></div></div>
           <div class="rb-line"><span id="rb-from">Шарм-эль-Шейх</span><i></i><span id="rb-to">Каир</span></div>
           <a class="btn btn-accent" id="rb-go" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Рассчитать трансфер</a>
-        </div>
-      </div>
-      <div class="tickets-col">
-        <div class="ticket">
-          <div class="t-main">
-            <span class="t-ico"><svg><use href="#i-plane"/></svg></span>
-            <div><b>Аэропорт ⇄ отель</b><span>легковой автомобиль</span></div>
-            <em class="t-cap">встреча</em>
-          </div>
-          <div class="t-stub"><small>трансфер</small><b>$25</b></div>
-        </div>
-        <div class="ticket">
-          <div class="t-main">
-            <span class="t-ico"><svg><use href="#i-plane"/></svg></span>
-            <div><b>Аэропорт ⇄ отель</b><span>микроавтобус</span></div>
-            <em class="t-cap">встреча</em>
-          </div>
-          <div class="t-stub"><small>трансфер</small><b>$33</b></div>
         </div>
       </div>
     </div>
@@ -414,7 +416,7 @@
       <details open><summary><span>Как забронировать экскурсию?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Напишите в WhatsApp или Telegram: название экскурсии, ваш отель и количество человек. Ответим в течение 5 минут и подтвердим дату.</p></div></div></details>
       <details><summary><span>Как оплатить?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Принимаем USD, EUR, EGP, RUB, UAH, KZT или оплату картой.</p></div></div></details>
       <details><summary><span>Экскурсии застрахованы?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Да. Все экскурсии и трансферы застрахованы — ваша отельная или туристическая страховка действует на всех наших маршрутах на 100%.</p></div></div></details>
-      <details><summary><span>Есть скидки для детей?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>На шоу дельфинов дети до 3 лет — бесплатно, от 3 до 8 лет — скидка 50%. По остальным экскурсиям уточняйте в мессенджере.</p></div></div></details>
+      <details><summary><span>Есть скидки для детей?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>На сайте указаны цены для взрослых. Стоимость для детей зависит от возраста и экскурсии — напишите в WhatsApp, и мы посчитаем.</p></div></div></details>
       <details><summary><span>Нужна ли предоплата и можно ли отменить?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Условия зависят от экскурсии — Хайсам напишет их в чате до того, как вы подтвердите поездку.</p></div></div></details>
       <details><summary><span>Что не входит в стоимость?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Зависит от программы. До брони Хайсам пришлёт, что входит в цену и за что придётся доплатить на месте.</p></div></div></details>
     </div>

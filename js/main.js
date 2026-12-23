@@ -23,46 +23,72 @@ const refreshLinks = () => document.querySelectorAll(".js-wa").forEach(a => { a.
 document.querySelectorAll(".js-tg").forEach(a => { a.href = `https://t.me/${CONTACTS.telegram}`; a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll(".js-tel").forEach(a => { a.href = `tel:+${CONTACTS.phone}`; });
 
-// ---------- Экскурсии (только данные из Taplink) ----------
+// ---------- Экскурсии: сначала город выезда, внутри — категория ----------
+// Шарм — цены Хайсама, Хургада и Каир — с egypt24.online. Цены за взрослого.
+const CITIES_FROM = [
+  { id: "sharm",    name: "Из Шарм-эль-Шейха" },
+  { id: "hurghada", name: "Из Хургады", note: "Из Сахль-Хашиш, Эль-Гуны и Макади-Бей доплата за машину до Хургады и обратно — $10–20 за всех." },
+  { id: "cairo",    name: "Из Каира", note: "Билеты в музеи и к пирамидам вы оплачиваете сами на месте." },
+  { id: "alex",     name: "Из Александрии" },
+  { id: "alamein",  name: "Из Эль-Аламейна" }
+];
 const CATEGORIES = [
-  { id: "cairo",  name: "Каир и Луксор" },
-  { id: "sea",    name: "Море" },
-  { id: "desert", name: "Пустыня" },
-  { id: "sinai",  name: "Синай и Дахаб" },
-  { id: "abroad", name: "Иордания" }
+  { id: "history", name: "Исторические" },
+  { id: "sea",     name: "Морские" },
+  { id: "safari",  name: "Сафари" }
 ];
 const TOURS = [
-  { cat: "cairo", place: "Каир", title: "Каир на самолёте, группа", img: "content/photos/stock/cairo-plane-group.webp", tags: ["самолёт", "русскоговорящий гид"], text: "Без долгой дороги: Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "$265", per: "за человека" },
-  { cat: "cairo", place: "Каир", title: "Каир на автобусе", img: "content/photos/stock/egyptian-museum.webp", tags: ["ежедневно", "обед"], text: "Национальный музей, пирамиды Гизы, Сфинкс, обед.", price: "$55", per: "за человека" },
-  { cat: "cairo", place: "Каир", title: "Каир на автобусе: Гранд музей", img: "content/photos/stock/grand-museum.webp", tags: ["ежедневно", "обед"], text: "Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "$85", per: "за человека" },
-  { cat: "cairo", place: "Каир", title: "Каир мини-группой", img: "content/photos/stock/sphinx.webp", tags: ["микроавтобус", "возврат к 22:00"], text: "Гранд музей, великие пирамиды, Сфинкс, обед. Дни выезда — в мессенджере.", price: "$110", per: "за человека" },
-  { cat: "cairo", place: "Каир", title: "Каир на самолёте, индивидуально", img: "content/photos/stock/cairo-plane-private.webp", tags: ["самолёт", "личный гид"], text: "Музей, пирамиды, Сфинкс, православный собор, Висячая церковь, обед.", price: "$610", per: "за двоих" },
-  { cat: "cairo", place: "Каир", title: "Каир «История Египта»", img: "content/photos/stock/hanging-church.webp", tags: ["новинка", "индивидуально"], text: "Православный собор, Висячая церковь, церковь-пещера, место пребывания Святого семейства, древние иконы.", price: "от $200", per: "за двоих · микроавтобус до 5 чел. — $480" },
-  { cat: "cairo", place: "Луксор", title: "Луксор на самолёте", img: "content/photos/stock/karnak.webp", tags: ["самолёт", "русскоговорящий гид"], text: "Храмовый комплекс Карнак, храм царицы Хатшепсут, Долина царей, обед.", price: "$265", per: "за человека" },
+  { from: "sharm", cat: "history", title: "Каир на большом автобусе", img: "content/photos/stock/grand-museum.webp", tags: ["новый музей", "ежедневно", "обед"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "$85", per: "за взрослого" },
+  { from: "sharm", cat: "history", title: "Каир мини-группой", img: "content/photos/stock/sphinx.webp", tags: ["микроавтобус", "возврат к 22:00"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед. Дни выезда — в мессенджере.", price: "$110", per: "за взрослого" },
+  { from: "sharm", cat: "history", title: "Каир на самолёте", img: "content/photos/stock/cairo-plane-group.webp", tags: ["самолёт", "русскоговорящий гид"], text: "Без долгой дороги: новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "$265", per: "за взрослого · индивидуально — $610 за двоих" },
+  { from: "sharm", cat: "history", title: "Каир на индивидуальном микроавтобусе", img: "content/photos/stock/giza.webp", tags: ["от 2 человек", "только ваша компания"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Цена зависит от количества человек.", price: "по запросу", per: "" },
+  { from: "sharm", cat: "history", title: "Каир со старым музеем", img: "content/photos/stock/egyptian-museum.webp", tags: ["национальный музей", "обед"], text: "Национальный музей на площади Тахрир, пирамиды Гизы, Сфинкс, обед.", price: "по запросу", per: "" },
+  { from: "sharm", cat: "history", title: "Каир «История Египта»", img: "content/photos/stock/hanging-church.webp", tags: ["новинка", "индивидуально"], text: "Православный собор, Висячая церковь, церковь-пещера, место пребывания Святого семейства, древние иконы.", price: "от $200", per: "за двоих · микроавтобус до 5 чел. — $480" },
+  { from: "sharm", cat: "history", title: "Луксор на самолёте", img: "content/photos/stock/karnak.webp", tags: ["самолёт", "русскоговорящий гид"], text: "Храмовый комплекс Карнак, храм царицы Хатшепсут, Долина царей, обед.", price: "$265", per: "за взрослого" },
+  { from: "sharm", cat: "history", title: "Монастырь Св. Екатерины и гора Моисея", img: "content/photos/stock/st-catherine.webp", tags: ["21:00–11:00"], text: "Монастырь у подножия горы Синай, восхождение на гору Моисея, возможность посетить Дахаб.", price: "$40", per: "за взрослого" },
+  { from: "sharm", cat: "history", title: "Иордания — Петра и Акаба", img: "content/photos/stock/petra.webp", tags: ["ночной выезд", "паром"], text: "Паром до Акабы, Петра: Эль-Хазне, амфитеатр, гробницы. Обед и прогулка по Акабе.", price: "$250", per: "за взрослого" },
+  { from: "sharm", cat: "sea", title: "Морская прогулка с дайвингом «всё в одном»", img: "content/photos/stock/divers.webp", tags: ["8:30–17:00", "обед"], text: "Снорклинг на рифах, погружение с аквалангом, обед «шведский стол», Белый остров.", price: "$50", per: "за взрослого" },
+  { from: "sharm", cat: "sea", title: "Батискаф", img: "content/photos/stock/glass-boat.webp", tags: ["для всей семьи"], text: "Рифы через стекло нижней палубы под водой.", price: "$35", per: "за взрослого" },
+  { from: "sharm", cat: "sea", title: "Шоу дельфинов", img: "content/photos/stock/dolphin.webp", tags: ["для всей семьи"], text: "Представление с дельфинами — понравится и детям, и взрослым.", price: "$20", per: "за взрослого" },
+  { from: "sharm", cat: "safari", title: "Мега сафари", img: "content/photos/stock/buggy.webp", tags: ["8:00–16:00", "завтрак и обед"], text: "Квадроциклы и багги, чай с бедуинами, верблюды, катание на бананах.", price: "$50", per: "за взрослого" },
+  { from: "sharm", cat: "safari", title: "Утреннее сафари на квадроциклах", img: "content/photos/stock/quad-road.webp", tags: ["1 час", "чай с бедуинами"], text: "Час катания на квадроциклах по пустыне и остановка с традиционным чаем.", price: "$25", per: "за взрослого" },
+  { from: "sharm", cat: "safari", title: "Супер сафари с бедуинской вечеринкой", img: "content/photos/stock/quad-sunset.webp", tags: ["16:00–22:00", "ужин"], text: "Квадроциклы, бедуинская деревня, верблюды, бедуинская вечеринка и ужин.", price: "$35", per: "за взрослого" },
+  { from: "sharm", cat: "safari", title: "Цветной каньон и Дахаб", img: "content/photos/stock/colored-canyon.webp", tags: ["6:00–17:00", "джип"], text: "Квадроцикл, бедуинская деревня, кальян, чай, верблюды, завтрак, снорклинг.", price: "$55", per: "за взрослого" },
 
-  { cat: "sea", place: "Рас-Мохаммед", title: "Морская прогулка с дайвингом «всё в одном»", img: "content/photos/stock/divers.webp", tags: ["8:30–17:00", "обед"], text: "Снорклинг на рифах, погружение с аквалангом, обед «шведский стол», Белый остров.", price: "$50", per: "за человека" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Индивидуальная яхта", img: "content/photos/stock/yacht.webp", tags: ["9:00–16:30", "двухпалубная"], text: "Снорклинг — 2 захода (маска и ласты), обед. Цена зависит от количества человек.", price: "по запросу", per: "" },
-  { cat: "sea", place: "Белый остров", title: "Белый остров с дайвингом", img: "content/photos/stock/white-island.webp", tags: ["море", "дайвинг"], text: "Морская прогулка на Белый остров с погружением.", price: "$55", per: "за человека" },
-  { cat: "sea", place: "Рас-Мохаммед", title: "Рас-Мохаммед на автобусе", img: "content/photos/stock/ras-mohammed.webp", tags: ["обед включён"], text: "Поездка в национальный парк Рас-Мохаммед.", price: "$30", per: "за человека" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Ужин / вечеринка на яхте", img: "content/photos/stock/yacht-night.webp", tags: ["вечер"], text: "Стоимость зависит от количества гостей и типа яхты.", price: "от $30", per: "за человека" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Батискаф", img: "content/photos/stock/glass-boat.webp", tags: ["для всей семьи"], text: "Рифы через стекло нижней палубы под водой.", price: "$35", per: "за человека" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Погружение с аквалангом", img: "content/photos/stock/padi.webp", tags: ["с инструктором"], text: "Погружение с аквалангом с инструктором.", price: "$45", per: "за человека" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Дайвинг с берега", img: "content/photos/stock/coral-reef.webp", tags: ["дайвинг"], text: "Цена зависит от времени под водой.", price: "$30–40", per: "за человека" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Курсы дайвинга PADI", img: "content/photos/stock/divers.webp", tags: ["сертификат"], text: "Обучение с получением международного сертификата PADI.", price: "по запросу", per: "" },
-  { cat: "sea", place: "Шарм-эль-Шейх", title: "Шоу дельфинов", img: "content/photos/stock/dolphin.webp", tags: ["для детей"], text: "Дети до 3 лет — бесплатно, 3–8 лет — скидка 50%.", price: "$20", per: "за человека" },
+  { from: "hurghada", cat: "history", title: "Каир на большом автобусе", img: "content/photos/stock/grand-museum.webp", tags: ["новый музей", "обед"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Каир мини-группой", img: "content/photos/stock/sphinx.webp", tags: ["минивэн"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Едем небольшой компанией.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Каир на индивидуальном микроавтобусе", img: "content/photos/stock/giza.webp", tags: ["от 2 человек", "только ваша компания"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Цена зависит от количества человек.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Каир на самолёте", img: "content/photos/stock/cairo-plane-private.webp", tags: ["самолёт"], text: "Без долгой дороги: новый Большой Египетский музей, пирамиды Гизы, Сфинкс.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Каир со старым музеем", img: "content/photos/stock/egyptian-museum.webp", tags: ["ежедневно, кроме пятницы", "01:30–22:30"], text: "Автобус с кондиционером, Национальный музей, пирамиды Гизы, Сфинкс, билеты и обед.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Каир и Александрия за 2 дня", img: "content/photos/stock/pyramids-sunset.webp", tags: ["2 дня", "отель и питание"], text: "Национальный музей, пирамиды и Сфинкс, парк Монтаза, Александрийская библиотека, форт Кейт-Бей.", price: "$180", per: "за взрослого" },
+  { from: "hurghada", cat: "history", title: "Луксор на большом автобусе", img: "content/photos/stock/karnak.webp", tags: ["вт, чт, вс", "04:30–22:30"], text: "Карнак, переправа на лодке через Нил, храм Хатшепсут, Колоссы Мемнона, билеты и обед.", price: "$60", per: "за взрослого" },
+  { from: "hurghada", cat: "history", title: "Луксор мини-группой", img: "content/photos/stock/hatshepsut.webp", tags: ["минивэн"], text: "Карнак, храм царицы Хатшепсут, Колоссы Мемнона. Едем небольшой компанией.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Луксор на индивидуальном микроавтобусе", img: "content/photos/stock/valley-kings.webp", tags: ["от 2 человек", "только ваша компания"], text: "Маршрут по храмам Луксора под вас. Цена зависит от количества человек.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "sea", title: "Оранжевый остров (Orange Bay)", img: "content/photos/stock/white-island.webp", tags: ["8:00–16:00", "обед"], text: "Две остановки для плавания с маской, два часа на острове, обед и напитки.", price: "$30", per: "за взрослого" },
+  { from: "hurghada", cat: "sea", title: "Дайвинг: погружение с аквалангом", img: "content/photos/stock/divers.webp", tags: ["8:30–16:30", "с 12 лет"], text: "Два погружения до 10 метров с инструктором, снаряжение, обед и отдых на яхте.", price: "$35", per: "за взрослого" },
+  { from: "hurghada", cat: "sea", title: "Райский остров", img: "content/photos/stock/coral-reef.webp", tags: ["8:30–17:00", "обед"], text: "Две остановки на рифах, пляж острова Гифтун, катание на банане, снаряжение и обед.", price: "$25", per: "за взрослого" },
+  { from: "hurghada", cat: "sea", title: "Дом дельфинов", img: "content/photos/stock/dolphin.webp", tags: ["8:30–16:30", "обед"], text: "Яхта к рифу, где живут дельфины, ещё две остановки на рифах, катание на банане и обед.", price: "$30", per: "за взрослого" },
+  { from: "hurghada", cat: "safari", title: "Сафари на квадроциклах", img: "content/photos/stock/quad-road.webp", tags: ["9:00–12:00", "чай с бедуинами"], text: "Квадроциклы по пустыне, бедуинская деревня, катание на верблюдах и чай.", price: "$20", per: "за взрослого" },
+  { from: "hurghada", cat: "safari", title: "Супер сафари с ужином и шоу", img: "content/photos/stock/quad-sunset.webp", tags: ["16:30–20:30", "ужин"], text: "45 минут на квадроциклах, верблюды, ужин и шоу: танура, танец живота, факиры.", price: "$25", per: "за взрослого" },
 
-  { cat: "desert", place: "Синайская пустыня", title: "Мега сафари", img: "content/photos/stock/buggy.webp", tags: ["8:00–16:00", "завтрак и обед"], text: "Квадроциклы и багги, чай с бедуинами, верблюды, катание на бананах.", price: "$50", per: "за человека" },
-  { cat: "desert", place: "Синайская пустыня", title: "Утреннее сафари на квадроциклах", img: "content/photos/stock/quad-road.webp", tags: ["1 час", "чай с бедуинами"], text: "Час катания на квадроциклах по пустыне и остановка с традиционным чаем.", price: "$25", per: "за человека" },
-  { cat: "desert", place: "Синайская пустыня", title: "Супер сафари", img: "content/photos/stock/quad-sunset.webp", tags: ["16:00–22:00", "ужин"], text: "Квадроциклы, бедуинская деревня, верблюды, бедуинская вечеринка и ужин.", price: "$35", per: "за человека" },
+  { from: "cairo", cat: "history", title: "Пирамиды, Сфинкс и музей", img: "content/photos/stock/giza.webp", tags: ["на двоих", "легковой автомобиль"], text: "Пирамиды Гизы, Сфинкс и Египетский музей с личным гидом. Обед — по желанию.", price: "$100", per: "за машину и гида · билеты отдельно" },
+  { from: "cairo", cat: "history", title: "Саккара и древние пирамиды", img: "content/photos/stock/camels.webp", tags: ["индивидуально", "легковой автомобиль"], text: "Ступенчатая пирамида, пирамиды Унаса и Тети, гробница Кагемни.", price: "$110", per: "за машину и гида · билеты отдельно" },
+  { from: "cairo", cat: "history", title: "Старый Каир и базар Хан-эль-Халили", img: "content/photos/stock/hanging-church.webp", tags: ["индивидуально", "легковой автомобиль"], text: "Крепость Салах-ад-Дина, Коптский квартал, старый город и восточный базар.", price: "$100", per: "за машину и гида · билеты отдельно" },
+  { from: "cairo", cat: "history", title: "Александрия на один день", img: "content/photos/stock/aqaba.webp", tags: ["индивидуально"], text: "Парк дворца Монтаза, Александрийская библиотека, римский амфитеатр, форт Кейт-Бей.", price: "по запросу", per: "" },
 
-  { cat: "sinai", place: "Дахаб", title: "Цветной каньон и Дахаб", img: "content/photos/stock/colored-canyon.webp", tags: ["6:00–17:00", "джип"], text: "Квадроцикл, бедуинская деревня, кальян, чай, верблюды, завтрак, снорклинг.", price: "$55", per: "за человека" },
-  { cat: "sinai", place: "Дахаб", title: "Один день в Дахабе", img: "content/photos/stock/dahab.webp", tags: ["программы на выбор"], text: "Каньон, Голубая дыра и другие программы на выбор.", price: "от $40", per: "за человека" },
-  { cat: "sinai", place: "Гора Синай", title: "Монастырь Св. Екатерины и гора Моисея", img: "content/photos/stock/st-catherine.webp", tags: ["21:00–11:00"], text: "Монастырь у подножия горы Синай, восхождение на гору Моисея, возможность посетить Дахаб.", price: "$40", per: "за человека" },
+  { from: "alex", cat: "history", title: "Обзорная по Александрии", img: "content/photos/stock/aqaba.webp", tags: ["индивидуально"], text: "Парк дворца Монтаза, Александрийская библиотека, римский амфитеатр, форт Кейт-Бей.", price: "по запросу", per: "" },
+  { from: "alex", cat: "history", title: "Из Александрии к пирамидам", img: "content/photos/stock/giza.webp", tags: ["индивидуально"], text: "Поездка в Каир: пирамиды Гизы, Сфинкс и музей на выбор — новый или старый.", price: "по запросу", per: "" },
 
-  { cat: "abroad", place: "Петра", title: "Иордания — Петра и Акаба", img: "content/photos/stock/petra.webp", tags: ["ночной выезд", "паром"], text: "Паром до Акабы, Петра: Эль-Хазне, амфитеатр, гробницы. Обед и прогулка по Акабе.", price: "$250", per: "за человека" }
+  { from: "alamein", cat: "history", title: "Из Эль-Аламейна в Каир", img: "content/photos/stock/sphinx.webp", tags: ["индивидуально"], text: "Пирамиды Гизы, Сфинкс и музей на выбор — новый или старый.", price: "по запросу", per: "" },
+  { from: "alamein", cat: "history", title: "Из Эль-Аламейна в Александрию", img: "content/photos/stock/aqaba.webp", tags: ["индивидуально"], text: "Парк дворца Монтаза, Александрийская библиотека, римский амфитеатр, форт Кейт-Бей.", price: "по запросу", per: "" },
+  { from: "alamein", cat: "history", title: "Эль-Аламейн: военная история", img: "content/photos/stock/desert-road.webp", tags: ["индивидуально"], text: "Военный музей и мемориалы сражения при Эль-Аламейне.", price: "по запросу", per: "" }
 ];
+const cityOf = t => CITIES_FROM.find(c => c.id === t.from);
 
+const cityEl = document.getElementById("tabs-city");
 const tabsEl = document.getElementById("tabs");
+const cityNote = document.getElementById("city-note");
+const view = { from: CITIES_FROM[0].id, cat: CATEGORIES[0].id };
 const gridEl = document.getElementById("tours-grid");
 const tourCount = document.getElementById("tour-count");
 if (tourCount) tourCount.textContent = TOURS.length;
@@ -78,26 +104,36 @@ function layout(n) {
   return s;
 }
 
-function renderTours(cat) {
-  const list = TOURS.filter(t => t.cat === cat);
+function renderTours() {
+  const cats = CATEGORIES.filter(c => TOURS.some(t => t.from === view.from && t.cat === c.id));
+  if (!cats.some(c => c.id === view.cat)) view.cat = cats[0].id;
+  const list = TOURS.filter(t => t.from === view.from && t.cat === view.cat);
+  cityEl.querySelectorAll(".tab").forEach(b => { const on = b.dataset.from === view.from; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  // выбор категории показываем, только если в городе есть из чего выбирать
+  document.getElementById("cat-row").hidden = cats.length < 2;
+  tabsEl.innerHTML = cats.map(c => `<button class="tab${c.id === view.cat ? " on" : ""}" type="button" role="tab" aria-selected="${c.id === view.cat}" data-cat="${c.id}">${c.name}</button>`).join("");
+  translateTree(tabsEl);
+  const note = CITIES_FROM.find(c => c.id === view.from).note;
+  cityNote.hidden = !note;
+  cityNote.textContent = note ? tr(note) : "";
+  gridEl.scrollLeft = 0;
   const spans = layout(list.length);
   gridEl.innerHTML = list.map((t, i) => {
     const sp = spans[i];
     const cls = sp ? (sp.r === 2 ? " big" : " wide") : "";
     const vars = sp ? `--c:${sp.c}; --r:${sp.r};` : "";
-    const ratio = sp && sp.r === 2 ? "1:1 · 1600×1600" : sp ? "16:9 · 1600×900" : "3:4 · 900×1200";
     return `
     <article class="tour anim${cls}" style="--i:${i}; ${vars}">
       <div class="tour-in">
-        ${t.img ? `<div class="ph img" data-bg="${t.img}"></div>` : `<div class="ph" data-ph="ФОН КАРТОЧКИ · ${ratio}"></div>`}
-        <span class="pin"><svg><use href="#i-pin"/></svg>${t.place}</span>
+        <div class="ph img" data-bg="${t.img}"></div>
+        <span class="pin"><svg><use href="#i-pin"/></svg>${cityOf(t).name}</span>
         <div class="panel">
           <div class="tags">${t.tags.join(" · ")}</div>
           <h4>${t.title}</h4>
           <p>${t.text}</p>
           <div class="tour-foot">
-            <div class="price">${t.price}${t.per ? `<small>${t.per}</small>` : ""}</div>
-            <a href="${waLink(M().book + tr(t.title))}" target="_blank" rel="noopener">Забронировать</a>
+            <div class="price${t.price === "по запросу" ? " ask" : ""}">${t.price}${t.per ? `<small>${t.per}</small>` : ""}</div>
+            <a href="${waLink(M().book + tr(t.title) + " · " + tr(cityOf(t).name))}" target="_blank" rel="noopener">Забронировать</a>
           </div>
         </div>
       </div>
@@ -106,15 +142,17 @@ function renderTours(cat) {
   translateTree(gridEl);
   lazyBg(gridEl);
 }
-tabsEl.innerHTML = CATEGORIES.map((c, i) =>
-  `<button class="tab${i === 0 ? " on" : ""}" role="tab" data-cat="${c.id}">${c.name}</button>`).join("");
+cityEl.innerHTML = CITIES_FROM.map(c => `<button class="tab" type="button" role="tab" data-from="${c.id}">${c.name}</button>`).join("");
+const pickCity = id => { view.from = id; view.cat = CATEGORIES[0].id; renderTours(); };
+cityEl.addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (b) pickCity(b.dataset.from);
+});
 tabsEl.addEventListener("click", e => {
   const b = e.target.closest(".tab");
-  if (!b) return;
-  tabsEl.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
-  renderTours(b.dataset.cat);
+  if (b) { view.cat = b.dataset.cat; renderTours(); }
 });
-renderTours(CATEGORIES[0].id);
+renderTours();
 
 // Наклон карточки за курсором
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -133,10 +171,10 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   });
 }
 
-document.getElementById("foot-cats").innerHTML = CATEGORIES.map(c => `<li><a href="#tours" data-cat="${c.id}">${c.name}</a></li>`).join("");
+document.getElementById("foot-cats").innerHTML = CITIES_FROM.map(c => `<li><a href="#tours" data-from="${c.id}">${c.name}</a></li>`).join("");
 document.getElementById("foot-cats").addEventListener("click", e => {
-  const a = e.target.closest("a[data-cat]");
-  if (a) tabsEl.querySelector(`[data-cat="${a.dataset.cat}"]`).click();
+  const a = e.target.closest("a[data-from]");
+  if (a) pickCity(a.dataset.from);
 });
 
 // Бегущая строка
@@ -169,7 +207,7 @@ const REELS = {
     { v: "v11", ar: "9 / 16", t: "Вся группа вместе", s: "Большой Египетский музей" }
   ]
 };
-const DUR = { v01: 10, v02: 21, v03: 8, v04: 13, v05: 60, v06: 60, v07: 16, v08: 59, v09: 41, v10: 31, v11: 12, v12: 11, v13: 11, v14: 16, v15: 9, v16: 60, v17: 6, v18: 9, v19: 32, v20: 11 };
+const DUR = { v01: 10, v02: 21, v03: 8, v05: 60, v06: 60, v07: 16, v08: 59, v10: 31, v11: 12, v12: 11, v13: 11, v14: 16, v15: 9, v16: 60, v17: 6, v18: 9, v19: 32, v20: 11 };
 const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}`;
 document.querySelectorAll("[data-reels]").forEach(box => {
   box.innerHTML = REELS[box.dataset.reels].map(r => `
@@ -254,8 +292,9 @@ document.querySelectorAll(".faq.chat details").forEach(d => d.addEventListener("
 
 // ---------- Быстрая заявка → WhatsApp ----------
 const selTour = document.getElementById("b-tour");
-selTour.innerHTML += CATEGORIES.map(c =>
-  `<optgroup label="${c.name}">${TOURS.filter(t => t.cat === c.id).map(t => `<option>${t.title}</option>`).join("")}</optgroup>`).join("");
+// в каждом пункте указан город выезда, чтобы «Каир из Хургады» не путали с «Каиром из Шарма»
+selTour.innerHTML += CITIES_FROM.map(c =>
+  `<optgroup label="${c.name}" data-ru="${c.name}">${TOURS.filter(t => t.from === c.id).map(t => `<option>${t.title} · ${c.name}</option>`).join("")}</optgroup>`).join("");
 const dateEl = document.getElementById("b-date");
 dateEl.min = new Date().toISOString().slice(0, 10);
 document.getElementById("booking").addEventListener("submit", e => {
@@ -285,7 +324,7 @@ const REVEAL = [
   [".about-text > *", "from-right", .08],
   [".step", "", .18],
   [".step .pic", "pop", .18],
-  ["#tours .tabs, .pay-note", "", 0],
+  ["#tours .pick-row, .pay-note", "", 0],
   [".stop .info", "", 0],
   [".stop .pics .ph", "unmask", .2],
   [".svc", "", .12],
@@ -374,7 +413,8 @@ function setLang(lang) {
   document.documentElement.lang = lang;
   document.title = tr(TITLE_RU);
   META.content = tr(META_RU);
-  renderTours(tabsEl.querySelector(".tab.on").dataset.cat);
+  renderTours();
+  selTour.querySelectorAll("optgroup").forEach(g => { g.label = tr(g.dataset.ru); });
   translateTree(document.body);
   refreshLinks();
   drawRoute();
