@@ -17,6 +17,7 @@
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.1-1.47-1.1-2.8 0-1.33.7-1.99.95-2.26.24-.27.53-.34.71-.34h.51c.16 0 .39-.06.6.46.23.54.77 1.87.84 2 .07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.55.16.27.7 1.16 1.51 1.88 1.04.93 1.91 1.21 2.18 1.35.27.14.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></symbol>
+  <symbol id="i-vb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5c5.8 0 8.5 2.3 8.5 8s-2.7 8-8.5 8c-.6 0-1.200 0-1.700-.1L7 21.500v-3.900c-2.500-1.200-3.500-3.500-3.500-7.100 0-5.700 2.700-8 8.500-8Z"/><path fill="currentColor" d="M8.300 6.400c.5-.3 1-.2 1.300.2l.9 1.300c.3.400.2.900-.2 1.200l-.5.400c-.2.200-.2.400-.1.700.5 1.200 1.300 2 2.500 2.500.3.100.5.100.7-.1l.4-.5c.3-.4.8-.5 1.200-.2l1.300.9c.4.300.5.800.2 1.300-.5.900-1.300 1.300-2.200 1-3.300-1.100-5.500-3.300-6.500-6.500-.3-.9.100-1.700 1-2.200Z"/><path fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" d="M12.600 6.200c2.300.1 3.700 1.500 3.800 3.800M12.700 8.200c1.100.1 1.700.7 1.800 1.800"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.6 19.9c-.25 1.1-.9 1.37-1.83.85l-5.06-3.73-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.15 9.38-8.47c.4-.36-.09-.57-.63-.2L5.77 13.36.8 11.8c-1.08-.34-1.1-1.08.23-1.6L20.5 2.7c.9-.33 1.69.21 1.4 1.6Z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
   <symbol id="i-pyramid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 2 20h20L12 3Zm0 0 3 17M7.5 11.5h9"/></symbol>
@@ -42,8 +43,8 @@
   <div class="wrap nav">
     <a href="#top" class="logo"><svg><use href="#i-pyramid"/></svg><span>Rixos Travel<small>Egypt</small></span></a>
     <nav class="menu">
-      <a href="#about">О Хайсаме</a>
       <a href="#tours">Экскурсии</a>
+      <a href="#about">О Хайсаме</a>
       <a href="#route">Направления</a>
       <a href="#transfer">Трансфер</a>
       <a href="#reviews">Отзывы</a>
@@ -70,6 +71,7 @@
     <div class="cta-row intro" style="--d:.7s">
       <a class="btn btn-accent js-wa" href="#"><svg><use href="#i-wa"/></svg>Написать в WhatsApp</a>
       <a class="btn btn-ghost js-tg" href="#"><svg><use href="#i-tg"/></svg>Telegram</a>
+      <a class="btn btn-ghost js-vb" href="#"><svg><use href="#i-vb"/></svg>Viber</a>
     </div>
     <div class="hero-facts intro" style="--d:.85s">
       <div class="hf"><span class="hf-ico"><svg><use href="#i-users"/></svg></span><div><b>Ваш гид</b><span>20+ лет в Египте</span></div></div>
@@ -110,6 +112,22 @@
     <button class="btn btn-dark" type="submit"><svg><use href="#i-wa"/></svg>Написать в WhatsApp</button>
   </form>
 </div>
+
+<!-- ============ ЭКСКУРСИИ ============ -->
+<section id="tours">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Экскурсии и активности</div><h2>Куда <em>поехать</em></h2></div>
+      <a class="more js-wa" href="#">Подобрать программу <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="pick-row"><span class="pick-label">Откуда едете</span><div class="tabs tabs-city" role="tablist" id="tabs-city"></div></div>
+    <div class="pick-row" id="cat-row"><span class="pick-label">Что интересно</span><div class="tabs" role="tablist" id="tabs"></div></div>
+    <p class="city-note" id="city-note" hidden></p>
+    <div class="swipe-hint"><span>Листайте</span><svg><use href="#i-arrow"/></svg></div>
+    <div class="tours" id="tours-grid"></div>
+    <p class="pay-note">Цены указаны за одного взрослого, если не написано иное. Стоимость для детей — по запросу в WhatsApp. Не нашли нужную экскурсию? Напишите — подскажем.</p>
+  </div>
+</section>
 
 <!-- ============ О ХАЙСАМЕ ============ -->
 <section id="about" style="padding-top:112px">
@@ -192,22 +210,6 @@
   </div>
 </section>
 
-<!-- ============ ЭКСКУРСИИ ============ -->
-<section id="tours">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">Экскурсии и активности</div><h2>Куда <em>поехать</em></h2></div>
-      <a class="more js-wa" href="#">Подобрать программу <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="pick-row"><span class="pick-label">Откуда едете</span><div class="tabs tabs-city" role="tablist" id="tabs-city"></div></div>
-    <div class="pick-row" id="cat-row"><span class="pick-label">Что интересно</span><div class="tabs" role="tablist" id="tabs"></div></div>
-    <p class="city-note" id="city-note" hidden></p>
-    <div class="swipe-hint"><span>Листайте</span><svg><use href="#i-arrow"/></svg></div>
-    <div class="tours" id="tours-grid"></div>
-    <p class="pay-note">Цены указаны за одного взрослого, если не написано иное. Стоимость для детей — по запросу в WhatsApp. Не нашли нужную экскурсию? Напишите — подскажем.</p>
-  </div>
-</section>
-
 <!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
 <section id="how" data-spot>
   <div class="sec-photo" data-bg="content/photos/stock/camels.webp" aria-hidden="true"></div>
@@ -224,6 +226,7 @@
           <div class="cta-row">
             <a class="btn btn-dark js-wa" href="#"><svg><use href="#i-wa"/></svg>Написать в WhatsApp</a>
             <a class="btn btn-line js-tg" href="#"><svg><use href="#i-tg"/></svg>Telegram</a>
+            <a class="btn btn-line js-vb" href="#"><svg><use href="#i-vb"/></svg>Viber</a>
           </div>
         </div>
       </div>
@@ -409,11 +412,12 @@
         <div class="cta-row">
           <a class="btn btn-accent js-wa" href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a>
           <a class="btn btn-ghost js-tg" href="#"><svg><use href="#i-tg"/></svg>Telegram</a>
+          <a class="btn btn-ghost js-vb" href="#"><svg><use href="#i-vb"/></svg>Viber</a>
         </div>
       </div>
     </div>
     <div class="faq chat">
-      <details open><summary><span>Как забронировать экскурсию?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Напишите в WhatsApp или Telegram: название экскурсии, ваш отель и количество человек. Ответим в течение 5 минут и подтвердим дату.</p></div></div></details>
+      <details open><summary><span>Как забронировать экскурсию?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Напишите в WhatsApp, Telegram или Viber: название экскурсии, ваш отель и количество человек. Ответим в течение 5 минут и подтвердим дату.</p></div></div></details>
       <details><summary><span>Как оплатить?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Принимаем USD, EUR, EGP, RUB, UAH, KZT или оплату картой.</p></div></div></details>
       <details><summary><span>Экскурсии застрахованы?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>Да. Все экскурсии и трансферы застрахованы — ваша отельная или туристическая страховка действует на всех наших маршрутах на 100%.</p></div></div></details>
       <details><summary><span>Есть скидки для детей?</span></summary><div class="ans"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span><p>На сайте указаны цены для взрослых. Стоимость для детей зависит от возраста и экскурсии — напишите в WhatsApp, и мы посчитаем.</p></div></div></details>
@@ -435,6 +439,7 @@
         <div class="msg-tiles">
           <a class="msg-tile js-wa" href="#"><span class="mt-ico"><svg><use href="#i-wa"/></svg></span><span class="mt-txt"><b>WhatsApp</b><small>+20 122 405 7253</small></span><svg class="mt-arr"><use href="#i-arrow"/></svg></a>
           <a class="msg-tile js-tg" href="#"><span class="mt-ico"><svg><use href="#i-tg"/></svg></span><span class="mt-txt"><b>Telegram</b><small>@Haytham_trib85</small></span><svg class="mt-arr"><use href="#i-arrow"/></svg></a>
+          <a class="msg-tile js-vb" href="#"><span class="mt-ico"><svg><use href="#i-vb"/></svg></span><span class="mt-txt"><b>Viber</b><small>+20 122 405 7253</small></span><svg class="mt-arr"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="final2-sign"><b>Хайсам</b><span>ваш гид · 20+ лет в Египте</span></div>
       </div>
@@ -452,12 +457,13 @@
         <div class="socials">
           <a class="js-wa" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
           <a class="js-tg" href="#" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+          <a class="js-vb" href="#" aria-label="Viber"><svg><use href="#i-vb"/></svg></a>
           <a class="js-tel" href="#" aria-label="Телефон"><svg><use href="#i-phone"/></svg></a>
         </div>
       </div>
       <div><h5>Навигация</h5><ul><li><a href="#about">О Хайсаме</a></li><li><a href="#tours">Экскурсии</a></li><li><a href="#route">Направления</a></li><li><a href="#transfer">Трансфер</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
       <div><h5>Экскурсии</h5><ul id="foot-cats"></ul></div>
-      <div><h5>Контакты</h5><ul><li><a class="js-tel" href="#">+20 122 405 7253</a></li><li><a class="js-wa" href="#">WhatsApp</a></li><li><a class="js-tg" href="#">Telegram</a></li><li>Работаю по всему Египту</li><li>USD · EUR · EGP · RUB · UAH · KZT · карта</li></ul></div>
+      <div><h5>Контакты</h5><ul><li><a class="js-tel" href="#">+20 122 405 7253</a></li><li><a class="js-wa" href="#">WhatsApp</a></li><li><a class="js-tg" href="#">Telegram</a></li><li><a class="js-vb" href="#">Viber</a></li><li>Работаю по всему Египту</li><li>USD · EUR · EGP · RUB · UAH · KZT · карта</li></ul></div>
       <div><h5>Галерея</h5><div class="f-gallery"><div class="ph img" data-bg="content/photos/stock/valley-kings.webp"></div><div class="ph img" data-bg="content/photos/stock/white-island.webp"></div><div class="ph img" data-bg="content/photos/stock/camels.webp"></div><div class="ph img" data-bg="content/photos/stock/karnak.webp"></div><div class="ph img" data-bg="content/photos/stock/dolphin.webp"></div><div class="ph img" data-bg="content/photos/stock/petra.webp"></div></div></div>
     </div>
     <div class="copy"><span>© 2026 Rixos Travel Egypt</span><span>Сделано с заботой о ваших впечатлениях</span></div>

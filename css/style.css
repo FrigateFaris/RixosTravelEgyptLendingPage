@@ -1236,3 +1236,10 @@ body { overflow-x: clip; }
   .tickets-air { grid-template-columns: minmax(0, 1fr); }
   .t-stub b { font-size: 15px; }
 }
+
+/* карточка без фото */
+.tour .ph.nophoto { background: radial-gradient(circle at 50% 28%, #6B4623 0%, #2A1C12 55%, #17100B 100%); }
+.nophoto svg { position: absolute; left: 50%; top: 24%; width: 72px; height: 72px; translate: -50% 0; color: var(--accent); opacity: .5; }
+
+/* три мессенджера: последняя плитка на всю ширину ряда */
+.msg-tile.js-vb { grid-column: 1 / -1; }
