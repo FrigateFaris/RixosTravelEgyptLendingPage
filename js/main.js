@@ -46,7 +46,8 @@ const TOURS = [
   { from: "sharm", cat: "history", title: "Каир на самолёте", img: "content/photos/stock/cairo-plane-group.webp", tags: ["самолёт", "русскоговорящий гид"], text: "Без долгой дороги: новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "$265", per: "за взрослого · индивидуально — $610 за двоих" },
   { from: "sharm", cat: "history", title: "Каир на индивидуальном микроавтобусе", img: "content/photos/stock/giza.webp", tags: ["от 2 человек", "только ваша компания"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Цена зависит от количества человек.", price: "по запросу", per: "" },
   { from: "sharm", cat: "history", title: "Каир со старым музеем", img: "content/photos/stock/egyptian-museum.webp", tags: ["ежедневно", "обед"], text: "Национальный музей на площади Тахрир, пирамиды Гизы, Сфинкс, обед.", price: "$90", per: "за взрослого" },
-  { from: "sharm", cat: "history", title: "Каир «История Египта»", img: "content/photos/stock/hanging-church.webp", tags: ["новинка", "индивидуально"], text: "Православный собор, Висячая церковь, церковь-пещера, место пребывания Святого семейства, древние иконы.", price: "от $200", per: "за двоих · микроавтобус до 5 чел. — $480" },
+  { from: "sharm", cat: "history", title: "Каир «История Египта»", img: "content/photos/stock/hanging-church.webp", tags: ["индивидуальный микроавтобус", "русскоговорящий гид"], text: "Новый Большой Египетский музей, пирамиды Гизы, православный собор, обед. Дорога и гид включены.", price: "$480", per: "за двоих" },
+  { from: "sharm", cat: "history", title: "Каир и Александрия за 2 дня", img: "content/photos/stock/pyramids-sunset.webp", tags: ["среда и четверг", "гостиница и обеды"], text: "Каир: новый музей, пирамиды, Сфинкс. Александрия: амфитеатр, цитадель Кайтбай, библиотека.", price: "$180", per: "за взрослого" },
   { from: "sharm", cat: "history", title: "Луксор на самолёте", img: "content/photos/stock/karnak.webp", tags: ["самолёт", "русскоговорящий гид"], text: "Храмовый комплекс Карнак, храм царицы Хатшепсут, Долина царей, обед.", price: "$265", per: "за взрослого" },
   { from: "sharm", cat: "history", title: "Монастырь Св. Екатерины и гора Моисея", img: "content/photos/stock/st-catherine.webp", tags: ["вс, ср, пт", "выезд в 19:30"], text: "Ночной подъём на гору Моисея, рассвет на вершине, завтрак и монастырь. Нужна хорошая физическая форма.", price: "$30", per: "за взрослого" },
   { from: "sharm", cat: "history", title: "Иордания — Петра и Акаба", img: "content/photos/stock/petra.webp", tags: ["ночной выезд", "паром"], text: "Паром до Акабы, Петра: Эль-Хазне, амфитеатр, гробницы. Обед и прогулка по Акабе.", price: "$240", per: "за взрослого" },
@@ -70,14 +71,14 @@ const TOURS = [
   { from: "sharm", cat: "leisure", title: "Шоу крокодилов и змей", img: "", tags: ["ежедневно", "14:00–18:00"], text: "Полтора часа с дрессировщиками, крокодилами и кобрами. Подходит для всей семьи.", price: "$25", per: "за взрослого" },
   { from: "sharm", cat: "leisure", title: "Семь чудес Шарма", img: "", tags: ["ежедневно"], text: "Большая программа по Шарм-эль-Шейху. Что в неё входит, пришлём в мессенджере.", price: "$80", per: "за взрослого" },
 
-  { from: "hurghada", cat: "history", title: "Каир на большом автобусе", img: "content/photos/stock/grand-museum.webp", tags: ["новый музей", "обед"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед.", price: "по запросу", per: "" },
-  { from: "hurghada", cat: "history", title: "Каир мини-группой", img: "content/photos/stock/sphinx.webp", tags: ["минивэн"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Едем небольшой компанией.", price: "по запросу", per: "" },
-  { from: "hurghada", cat: "history", title: "Каир на индивидуальном микроавтобусе", img: "content/photos/stock/giza.webp", tags: ["от 2 человек", "только ваша компания"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Цена зависит от количества человек.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Каир на большом автобусе", img: "content/photos/stock/grand-museum.webp", tags: ["новый музей", "00:00–22:00"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс, обед и русскоговорящий гид.", price: "$85", per: "за взрослого" },
+  { from: "hurghada", cat: "history", title: "Каир мини-группой", img: "content/photos/stock/sphinx.webp", tags: ["минивэн"], text: "Новый Большой Египетский музей, пирамиды Гизы, Сфинкс. Едем небольшой компанией.", price: "$100", per: "за взрослого" },
+  { from: "hurghada", cat: "history", title: "Каир на индивидуальном микроавтобусе", img: "content/photos/stock/giza.webp", tags: ["от 2 человек", "только ваша компания"], text: "Новый Большой Египетский музей, пирамиды Гизы, православный собор, церковь-пещера, обед.", price: "$450", per: "за двоих" },
   { from: "hurghada", cat: "history", title: "Каир на самолёте", img: "content/photos/stock/cairo-plane-private.webp", tags: ["самолёт"], text: "Без долгой дороги: новый Большой Египетский музей, пирамиды Гизы, Сфинкс.", price: "по запросу", per: "" },
-  { from: "hurghada", cat: "history", title: "Каир со старым музеем", img: "content/photos/stock/egyptian-museum.webp", tags: ["ежедневно, кроме пятницы", "01:30–22:30"], text: "Автобус с кондиционером, Национальный музей, пирамиды Гизы, Сфинкс, билеты и обед.", price: "$90", per: "за взрослого" },
-  { from: "hurghada", cat: "history", title: "Каир и Александрия за 2 дня", img: "content/photos/stock/pyramids-sunset.webp", tags: ["2 дня", "отель и питание"], text: "Национальный музей, пирамиды и Сфинкс, парк Монтаза, Александрийская библиотека, форт Кейт-Бей.", price: "$180", per: "за взрослого" },
+  { from: "hurghada", cat: "history", title: "Каир со старым музеем", img: "content/photos/stock/egyptian-museum.webp", tags: ["ежедневно, кроме пятницы", "01:30–22:30"], text: "Национальный музей, пирамиды Гизы, Сфинкс и обед. Едем на большом автобусе.", price: "$50", per: "за взрослого" },
+  { from: "hurghada", cat: "history", title: "Каир и Александрия за 2 дня", img: "content/photos/stock/pyramids-sunset.webp", tags: ["среда и четверг", "гостиница и обеды"], text: "Каир: новый музей, пирамиды, Сфинкс. Александрия: амфитеатр, цитадель Кайтбай, библиотека.", price: "$180", per: "за взрослого" },
   { from: "hurghada", cat: "history", title: "Луксор на большом автобусе", img: "content/photos/stock/karnak.webp", tags: ["вт, чт, вс", "04:30–22:30"], text: "Карнак, переправа на лодке через Нил, храм Хатшепсут, Колоссы Мемнона, билеты и обед.", price: "$60", per: "за взрослого" },
-  { from: "hurghada", cat: "history", title: "Луксор мини-группой", img: "content/photos/stock/hatshepsut.webp", tags: ["минивэн"], text: "Карнак, храм царицы Хатшепсут, Колоссы Мемнона. Едем небольшой компанией.", price: "по запросу", per: "" },
+  { from: "hurghada", cat: "history", title: "Луксор мини-группой", img: "content/photos/stock/hatshepsut.webp", tags: ["ежедневно", "возврат в 19:00"], text: "Карнак, храм царицы Хатшепсут, Долина царей и обед. Едем небольшой компанией.", price: "$90", per: "за взрослого" },
   { from: "hurghada", cat: "history", title: "Луксор на индивидуальном микроавтобусе", img: "content/photos/stock/valley-kings.webp", tags: ["от 2 человек", "только ваша компания"], text: "Маршрут по храмам Луксора под вас. Цена зависит от количества человек.", price: "по запросу", per: "" },
   { from: "hurghada", cat: "history", title: "Круиз по Нилу", img: "content/photos/stock/aqaba.webp", tags: ["4 дня", "вт, чт, вс"], text: "Луксор, Эдфу, Ком-Омбо и Асуан. Лайнер 5*, питание, билеты и русскоговорящий гид.", price: "$390", per: "за взрослого" },
   { from: "hurghada", cat: "sea", title: "Оранжевый остров (Orange Bay)", img: "content/photos/stock/white-island.webp", tags: ["8:00–16:00", "обед"], text: "Две остановки для плавания с маской, два часа на острове, обед и напитки.", price: "$30", per: "за взрослого" },
@@ -149,7 +150,7 @@ function renderTours() {
     const cls = sp ? (sp.r === 2 ? " big" : " wide") : "";
     const vars = sp ? `--c:${sp.c}; --r:${sp.r};` : "";
     return `
-    <article class="tour anim${cls}" style="--i:${i}; ${vars}">
+    <article class="tour anim${cls}" style="--i:${i}; ${vars}" data-tour="${TOURS.indexOf(t)}">
       <div class="tour-in">
         ${t.img ? `<div class="ph img" data-bg="${t.img}"></div>` : `<div class="ph nophoto"><svg><use href="#i-pyramid"/></svg></div>`}
         <span class="pin"><svg><use href="#i-pin"/></svg>${cityOf(t).name}</span>
@@ -157,6 +158,7 @@ function renderTours() {
           <div class="tags">${t.tags.join(" · ")}</div>
           <h4>${t.title}</h4>
           <p>${t.text}</p>
+          <button class="tour-more" type="button">Подробнее<svg><use href="#i-arrow"/></svg></button>
           <div class="tour-foot">
             <div class="price${t.price === "по запросу" ? " ask" : ""}">${t.price}${t.per ? `<small>${t.per}</small>` : ""}</div>
             <a href="${waLink(M().book + tr(t.title) + " · " + tr(cityOf(t).name))}" target="_blank" rel="noopener">Забронировать</a>
@@ -201,6 +203,66 @@ document.getElementById("foot-cats").innerHTML = CITIES_FROM.map(c => `<li><a hr
 document.getElementById("foot-cats").addEventListener("click", e => {
   const a = e.target.closest("a[data-from]");
   if (a) pickCity(a.dataset.from);
+});
+
+// ---------- Окно с подробностями экскурсии ----------
+const tbox = document.getElementById("tbox"), tcard = tbox.querySelector(".tbox-card");
+let tboxFrom = null;
+const tList = (title, str, cls) => str ? `<h4>${title}</h4><ul class="tb-list ${cls}">${str.split("|").map(x =>
+  x[0] === "#" ? `<li class="day">${x.slice(1)}</li>` : `<li><svg><use href="#${cls === "out" ? "i-x" : "i-check"}"/></svg><span>${x}</span></li>`).join("")}</ul>` : "";
+function openTour(t) {
+  const d = DETAILS[t.from + "|" + t.title] || {}, city = cityOf(t);
+  const fact = (k, v, sub) => `<div><small>${k}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
+  tcard.innerHTML = `
+    <div class="tb-top">${t.img ? `<div class="ph img" style="background-image:url(${t.img})"></div>` : ""}
+      <h3 id="tb-title">${t.title}</h3></div>
+    <div class="tb-body">
+      <div class="tb-facts">
+        ${fact("Откуда выезд", city.name)}
+        ${fact("Дни", d.days || "уточняйте в мессенджере")}
+        ${fact("Время", d.time || "уточняйте в мессенджере")}
+        ${fact("Цена", t.price, t.per)}
+      </div>
+      <p>${t.text}</p>
+      ${tList("Программа", d.plan, "plan")}
+      ${tList("Входит в стоимость", d.inc, "inc")}
+      ${tList("Не входит", d.out, "out")}
+      ${d.note ? `<p class="tb-note">${d.note}</p>` : ""}
+      ${city.note && t.from === "hurghada" ? `<p class="tb-small">${city.note}</p>` : ""}
+      <p class="tb-small">Стоимость для детей — по запросу в мессенджере.</p>
+    </div>
+    <div class="tb-foot">
+      <a class="btn btn-accent" href="${waLink(M().book + tr(t.title) + " · " + tr(city.name))}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Забронировать</a>
+      <a class="btn btn-ghost" href="https://t.me/${CONTACTS.telegram}" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+      <a class="btn btn-ghost" href="viber://chat?number=%2B${CONTACTS.phone}" aria-label="Viber"><svg><use href="#i-vb"/></svg></a>
+    </div>`;
+  translateTree(tcard);
+  tboxFrom = document.activeElement;
+  tbox.classList.add("open");
+  document.documentElement.classList.add("noscroll");
+  tcard.scrollTop = 0;
+  tbox.querySelector(".tb-close").focus({ preventScroll: true });
+  history.pushState({ tour: 1 }, ""); // кнопка «Назад» на телефоне закрывает окно, а не сайт
+}
+function hideTour() {
+  tbox.classList.remove("open");
+  document.documentElement.classList.remove("noscroll");
+  if (tboxFrom && tboxFrom.isConnected) tboxFrom.focus({ preventScroll: true });
+}
+const closeTour = () => history.state && history.state.tour ? history.back() : hideTour();
+gridEl.addEventListener("click", e => {
+  const card = e.target.closest(".tour");
+  if (card && !e.target.closest("a")) openTour(TOURS[card.dataset.tour]);
+});
+tbox.addEventListener("click", e => { if (e.target === tbox || e.target.closest(".tb-close")) closeTour(); });
+addEventListener("popstate", () => { if (tbox.classList.contains("open")) hideTour(); });
+addEventListener("keydown", e => {
+  if (!tbox.classList.contains("open")) return;
+  if (e.key === "Escape") closeTour();
+  if (e.key === "Tab") { // фокус не уходит из окна
+    const f = [...tbox.querySelectorAll("button, a")], i = f.indexOf(document.activeElement);
+    if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
 });
 
 // Бегущая строка

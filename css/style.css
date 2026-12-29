@@ -1243,3 +1243,46 @@ body { overflow-x: clip; }
 
 /* три мессенджера: последняя плитка на всю ширину ряда */
 .msg-tile.js-vb { grid-column: 1 / -1; }
+
+/* ---------- Подробности экскурсии ---------- */
+.tour { cursor: pointer; }
+.tour-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 0; background: none; border: 0; color: var(--accent); font: 700 13px/1.2 var(--sub); cursor: pointer; }
+.tour-more svg { width: 14px; height: 14px; transition: translate .25s; }
+.tour:hover .tour-more svg { translate: 4px 0; }
+.noscroll, .noscroll body { overflow: hidden; }
+.tbox { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 24px; background: rgba(10,7,5,.82); }
+.tbox.open { display: grid; animation: fadeIn .25s; }
+.tbox-wrap { position: relative; width: min(100%, 720px); max-height: 100%; display: flex; min-height: 0; }
+.tbox-card { width: 100%; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(201,151,74,.5) transparent; border-radius: 22px; background: #1A130E; border: 1px solid rgba(201,151,74,.25); color: var(--text); }
+.tb-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(16,12,9,.85); color: var(--ink); font: 400 26px/1 var(--sub); cursor: pointer; }
+.tb-top { position: relative; min-height: 210px; display: flex; align-items: flex-end; padding: 72px 28px 20px; background: radial-gradient(circle at 70% 20%, #6B4623, #1A130E 75%); }
+.tb-top .ph { position: absolute; inset: 0; border: 0; border-radius: 0; }
+.tb-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,19,14,.15), #1A130E 96%); }
+.tb-top h3 { position: relative; z-index: 1; font: 700 26px/1.25 var(--head); color: var(--ink); overflow-wrap: anywhere; }
+.tb-body { padding: 8px 28px 24px; font-size: 15px; line-height: 1.6; }
+.tb-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.tb-facts > div { padding: 14px 16px; border-radius: 14px; background: rgba(244,237,226,.05); }
+.tb-facts small, .tb-facts span { display: block; font: 600 12px/1.4 var(--sub); color: var(--muted); }
+.tb-facts b { display: block; margin-top: 4px; font: 700 15px/1.4 var(--sub); color: var(--ink); }
+.tb-facts > div:last-child b { font-size: 20px; color: var(--accent); }
+.tb-body h4 { margin: 22px 0 10px; font: 700 17px/1.3 var(--sub); color: var(--ink); }
+.tb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tb-list li { display: flex; gap: 10px; align-items: flex-start; }
+.tb-list li svg { flex: none; width: 16px; height: 16px; margin-top: 4px; color: var(--accent); }
+.tb-list.out li svg { color: var(--muted); }
+.tb-list .day { margin-top: 8px; font: 700 14px/1.4 var(--sub); color: var(--accent); }
+.tb-note { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: rgba(201,151,74,.12); color: var(--ink); }
+.tb-small { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.tb-foot { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; padding: 14px 28px; background: #1A130E; border-top: 1px solid rgba(244,237,226,.1); }
+.tb-foot .btn-accent { flex: 1; justify-content: center; }
+.tb-foot .btn-ghost { flex: none; }
+@media (max-width: 760px) {
+  .tbox { padding: 12px; }
+  .tbox-card { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .tb-top { min-height: 170px; padding: 64px 18px 14px; }
+  .tb-top h3 { font-size: 21px; }
+  .tb-body { padding: 6px 18px 20px; }
+  .tb-foot { padding: 12px 18px; }
+  .tb-foot .btn-ghost { padding-inline: 16px; }
+  .tour, .tour.big, .tour.wide { height: 460px; }
+}
